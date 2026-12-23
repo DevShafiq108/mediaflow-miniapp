@@ -18,6 +18,9 @@ const BLOCK_ID = params.get("block") || "67289";
 const SESSION = params.get("session") || "";
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
+if (!tg || !tg.initData) {
+  document.getElementById("msg").textContent = "افتح هذه الصفحة من زر «شاهد إعلانًا» داخل البوت في تطبيق تيليجرام الرسمي.";
+}
 const btn = document.getElementById("watch");
 const msg = document.getElementById("msg");
 btn.onclick = async () => {
