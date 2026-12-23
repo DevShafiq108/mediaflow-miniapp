@@ -15,7 +15,9 @@
 <script>
 const params = new URLSearchParams(location.search);
 const BLOCK_ID = params.get("block") || "67289";
-const SESSION = params.get("session") || "";
+const tg0 = window.Telegram && window.Telegram.WebApp;
+const SESSION = params.get("session") ||
+  (tg0 && tg0.initDataUnsafe && tg0.initDataUnsafe.start_param) || "";
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 if (!tg || !tg.initData) {
@@ -31,7 +33,9 @@ btn.onclick = async () => {
     const controller = window.Adsgram.init({ blockId: BLOCK_ID });
     await controller.show();
     msg.textContent = "✅ اكتمل الإعلان. جاري تأكيد فتح التحميل في البوت…";
-    if (tg && tg.sendData) {
+    if (tg && SESSION) {
+      tg.openTelegramLink("https://t.me/YTVideoHelperBot?start=ad_" + SESSION);
+    } else if (tg && tg.sendData) {
       tg.sendData(JSON.stringify({ type: "ad_completed", session: SESSION }));
     }
     if (tg) setTimeout(() => tg.close(), 1200);
