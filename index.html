@@ -62,6 +62,7 @@ a.btn.secondary{background:transparent;color:var(--tg-theme-link-color,#2481cc);
     <h2>📺 موضع الإعلان والمكافأة</h2>
     <p id="msg">هذا هو موضع الإعلان الوحيد في التطبيق، وهو اختياري تمامًا: شاهد 3 إعلانات قصيرة لتحصل على ترقية Rewarded Premium لمدة 12 ساعة (500MB / 1080p). إن لم تشاهده، تبقى خطتك المجانية تعمل كالمعتاد.</p>
     <button id="watch">📺 شاهد الإعلان (3 إعلانات = 12 ساعة Rewarded)</button>
+    <a class="btn" id="back" style="display:none;margin-top:10px" href="https://t.me/YTVideoHelperBot">✅ العودة للبوت وتأكيد المكافأة</a>
     <a class="btn secondary" href="https://t.me/YTVideoHelperBot">المتابعة بالخطة المجانية في البوت</a>
   </section>
 
@@ -90,13 +91,25 @@ btn.onclick = async () => {
   try {
     const controller = window.Adsgram.init({ blockId: BLOCK_ID });
     await controller.show();
-    msg.textContent = "✅ اكتمل الإعلان. جاري تأكيد فتح التحميل في البوت…";
-    if (tg && SESSION) {
-      tg.openTelegramLink("https://t.me/YTVideoHelperBot?start=ad_" + SESSION);
+    msg.textContent = "✅ اكتمل الإعلان. اضغط زر العودة بالأسفل لتأكيد المكافأة في البوت.";
+    const back = document.getElementById("back");
+    if (SESSION) {
+      back.href = "https://t.me/YTVideoHelperBot?start=ad_" + SESSION;
+      back.style.display = "block";
+      back.onclick = (ev) => {
+        if (tg && tg.openTelegramLink) {
+          ev.preventDefault();
+          tg.openTelegramLink(back.href);
+        }
+      };
+      // Also try returning automatically; the button stays as a fallback
+      // because auto-return alone proved unreliable in live testing.
+      if (tg && tg.openTelegramLink) {
+        setTimeout(() => tg.openTelegramLink(back.href), 800);
+      }
     } else if (tg && tg.sendData) {
       tg.sendData(JSON.stringify({ type: "ad_completed", session: SESSION }));
     }
-    if (tg) setTimeout(() => tg.close(), 1200);
   } catch (e) {
     btn.disabled = false;
     msg.textContent = "📺 لا يوجد إعلان متاح الآن أو لم يكتمل. حاول مرة أخرى بعد قليل، أو تابع بالخطة المجانية.";
