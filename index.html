@@ -6,27 +6,35 @@
 <title>MediaFlow</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px 20px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}button{font-size:18px;padding:14px 28px;border:0;border-radius:12px;background:var(--tg-theme-button-color,#2481cc);color:var(--tg-theme-button-text-color,#fff)}</style>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px 20px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}button{font-size:18px;padding:14px 28px;border:0;border-radius:12px;background:var(--tg-theme-button-color,#2481cc);color:var(--tg-theme-button-text-color,#fff)}button:disabled{opacity:.5}</style>
 </head>
 <body>
 <h2>🎬 MediaFlow</h2>
 <p id="msg">شاهد إعلانًا قصيرًا لفتح التحميل لمدة 12 ساعة دون إعلانات.</p>
 <button id="watch">📺 شاهد الإعلان</button>
 <script>
-// Block ID is filled after AdsGram approval; until then the button explains.
-const BLOCK_ID = new URLSearchParams(location.search).get("block") || "";
+const params = new URLSearchParams(location.search);
+const BLOCK_ID = params.get("block") || "67289";
+const SESSION = params.get("session") || "";
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
-document.getElementById("watch").onclick = async () => {
-  const msg = document.getElementById("msg");
-  if (!BLOCK_ID || !window.Adsgram) { msg.textContent = "الإعلانات غير مفعّلة بعد."; return; }
+const btn = document.getElementById("watch");
+const msg = document.getElementById("msg");
+btn.onclick = async () => {
+  if (!window.Adsgram) { msg.textContent = "⚠️ تعذر تحميل خدمة الإعلانات. تحقق من الاتصال وحاول مرة أخرى."; return; }
+  btn.disabled = true;
+  msg.textContent = "جاري تحميل الإعلان…";
   try {
     const controller = window.Adsgram.init({ blockId: BLOCK_ID });
     await controller.show();
-    msg.textContent = "✅ اكتمل الإعلان. عد إلى البوت وسيُفتح التحميل بعد التأكيد.";
-    if (tg) setTimeout(() => tg.close(), 1500);
+    msg.textContent = "✅ اكتمل الإعلان. جاري تأكيد فتح التحميل في البوت…";
+    if (tg && tg.sendData) {
+      tg.sendData(JSON.stringify({ type: "ad_completed", session: SESSION }));
+    }
+    if (tg) setTimeout(() => tg.close(), 1200);
   } catch (e) {
-    msg.textContent = "لم يكتمل الإعلان. حاول مرة أخرى.";
+    btn.disabled = false;
+    msg.textContent = "📺 لا يوجد إعلان متاح الآن أو لم يكتمل. حاول مرة أخرى بعد قليل.";
   }
 };
 </script>
