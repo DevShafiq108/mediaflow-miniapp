@@ -13,8 +13,8 @@
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:20px 16px 36px;background:var(--tg-theme-secondary-bg-color,#f4f6f8);color:var(--tg-theme-text-color,#111);line-height:1.65}
 main{max-width:560px;margin:0 auto}
 .hero,.card{background:var(--tg-theme-bg-color,#fff);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.hero{text-align:center;padding:28px 20px}
-.hero .logo{font-size:44px}
+.hero{text-align:center;padding:20px}
+.hero .logo{font-size:34px}
 h1{margin:6px 0 4px;font-size:26px}
 h2{margin:0 0 10px;font-size:18px}
 .sub,.hint{color:var(--tg-theme-hint-color,#6b7280)}
@@ -35,41 +35,13 @@ a.btn.secondary{background:transparent;color:var(--tg-theme-link-color,#2481cc);
   <section class="hero">
     <div class="logo">🎬</div>
     <h1>MediaFlow</h1>
-    <p class="sub">حمّل الوسائط التي تملك حق تنزيلها أو المسموح بتنزيلها، مباشرة داخل تيليجرام وبجودات حقيقية متاحة للمصدر.</p>
-    <a class="btn" href="https://t.me/YTVideoHelperBot">فتح MediaFlow Bot</a>
-  </section>
-
-  <section class="card">
-    <h2>كيف يعمل؟</h2>
-    <ol>
-      <li>افتح البوت وأرسل رابط الوسائط التي يحق لك تنزيلها.</li>
-      <li>يعرض البوت الجودات والصيغ الحقيقية المتاحة مع أحجامها.</li>
-      <li>اختر الجودة، وسيصلك الملف داخل المحادثة.</li>
-    </ol>
-    <p class="hint">الخدمة الأساسية تعمل بالخطة المجانية دون مشاهدة أي إعلان.</p>
-  </section>
-
-  <section class="card">
-    <h2>الخطط</h2>
-    <div class="plans">
-      <div class="plan"><span class="tag">الأساسية</span><b>المجانية Free</b><br>حتى 250MB وجودة 720p، و10 تحميلات يوميًا.</div>
-      <div class="plan"><span class="tag">مكافأة اختيارية</span><b>المكافأة Rewarded</b><br>حتى 500MB وجودة 1080p، و20 تحميلًا يوميًا لمدة 12 ساعة بعد مشاهدة 3 إعلانات.</div>
-      <div class="plan"><span class="tag">اشتراك</span><b>المميزة Premium</b><br>حتى 1000MB وجودة 4K عند توفرها من المصدر، و100 تحميل يوميًا.</div>
-    </div>
-  </section>
-
-  <section class="card" id="reward">
-    <h2>📺 موضع الإعلان والمكافأة</h2>
-    <p id="msg">هذا هو موضع الإعلان الوحيد في التطبيق، وهو اختياري تمامًا: شاهد 3 إعلانات قصيرة لتحصل على ترقية Rewarded Premium لمدة 12 ساعة (500MB / 1080p). إن لم تشاهده، تبقى خطتك المجانية تعمل كالمعتاد.</p>
-    <button id="watch">📺 شاهد الإعلان (3 إعلانات = 12 ساعة Rewarded)</button>
+    <p class="sub">مكافأة اختيارية: 3 إعلانات قصيرة = Rewarded Premium لمدة 12 ساعة (500MB / 1080p). خطتك المجانية تعمل دون أي إعلان.</p>
+    <p id="msg"></p>
+    <button id="watch">📺 شاهد الإعلان</button>
     <a class="btn" id="back" style="display:none;margin-top:10px" href="https://t.me/YTVideoHelperBot">✅ العودة للبوت وتأكيد المكافأة</a>
-    <a class="btn secondary" href="https://t.me/YTVideoHelperBot">المتابعة بالخطة المجانية في البوت</a>
+    <a class="btn secondary" href="https://t.me/YTVideoHelperBot">المتابعة بالخطة المجانية</a>
   </section>
-
-  <section class="card notice">
-    <h2>الحقوق والاستخدام</h2>
-    <p>استخدم MediaFlow فقط لتنزيل محتوى تملكه أو لديك إذن بتنزيله أو يسمح المصدر بتنزيله. لا يتجاوز البوت قيود الوصول أو الحماية، ولا يطلب كلمات مرور حساباتك أو ملفات تعريف الارتباط الخاصة بها.</p>
-  </section>
+  <p class="hint notice">Free حتى 250MB/720p • Rewarded حتى 500MB/1080p • Premium حتى 1000MB/4K عند توفرها. استخدم البوت فقط لتنزيل محتوى تملكه أو يحق لك تنزيله؛ لا تجاوز لقيود الوصول أو الحماية.</p>
 </main>
 <script>
 const params = new URLSearchParams(location.search);
